@@ -41,7 +41,7 @@ Clique numa aula para abrir o material e o estado da entrega. A aula 4 ainda nã
 | 1 | Arquiteturas e fundamentos | [slides](<Canvas/Aula 1 - Arquiteturas e fundamentos de pipelines de dados/Apresentação/Aula 1 - Arquiteturas e fundamentos de pipelines de dados.pdf>) · [enunciado](<Canvas/Aula 1 - Arquiteturas e fundamentos de pipelines de dados/Exercícios/Exercício 1 - Arquiteturas e fundamentos de pipelines de dados.docx>) | pasta criada |
 | 2 | Ingestão e integração | [slides](<Canvas/Aula 2 - Ingestão e integração de dados/Apresentação/Aula 2 - Ingestão e integração de dados.pdf>) | pasta criada |
 | 3 | Transformação e armazenamento | [slides](<Canvas/Aula 3 - Transformação e armazenamento de dados/Apresentação/Aula 3 - Transformação e armazenamento de dados.pdf>) | pasta criada |
-| 4 | — | — | ainda não publicada |
+| 4 | | | ainda não publicada |
 | 5 | Feature engineering e feature stores | [slides](<Canvas/Aula 5 - Feature Engineering e Feature Stores/Apresentação/Aula 5 - Feature Engineering e Feature Stores.pdf>) · [enunciado](<Canvas/Aula 5 - Feature Engineering e Feature Stores/Exercícios/Exercício 5 - Feature engineering e feature store.docx>) · [base](<Canvas/Aula 5 - Feature Engineering e Feature Stores/Material de apoio/Bases de dados/transacoes_bancarias.csv>) | [concluído](#exercicio-5) |
 
 <details>
