@@ -1,0 +1,11 @@
+customer_id,name,email,age,state,signup_date
+201,Marina Souza,marina@email.com,32,MG,2026-01-10
+202,Pedro Lima,pedro@email.com,41,SP,2026-02-15
+203,Rafael Dias,rafael@email,29,RJ,2026-02-18
+204,Sofia Alves,,37,MG,2026-02-20
+205,Tiago Costa,tiago@email.com,-4,PR,2026-03-01
+206,Lara Rocha,lara@email.com,28,XX,2026-03-05
+207,Bruno Reis,bruno@email.com,,BA,2026-03-10
+208,Ana Melo,ana@email.com,35,MG,2030-05-01
+209,Caio Luz,caio@email.com,26,SP,2026-03-12
+209,Caio Luz,caio2@email.com,26,SP,2026-03-12

@@ -1,11 +1,10 @@
 import ast
-import os
+from pathlib import Path
 
 import pandas as pd
 from scipy.stats import chi2_contingency
-from sklearn.feature_selection import chi2
 
-DATA_PATH = os.path.join("..", "data", "transacoes_bancarias.csv")
+DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "transacoes_bancarias.csv"
 
 DIAS = {
     0: "segunda-feira",
@@ -46,7 +45,11 @@ df["Estado_nome"] = estado.apply(lambda par: par[1])
 produto = pd.get_dummies(df["Produto"], dtype=int)
 sexo = (df["Sexo"] == "Feminino").astype(int)
 
-qui_prod, p_prod = chi2(produto, sexo)
+# Comparar cada produto com os demais em uma tabela 2 x 2.
+testes = [
+    chi2_contingency(pd.crosstab(produto[nome], sexo), correction=False)
+    for nome in produto.columns
+]
 correlacao = produto.apply(lambda coluna: coluna.corr(sexo))
 
 contagem = pd.crosstab(df["Produto"], df["Sexo"])
@@ -55,8 +58,8 @@ associacao = pd.DataFrame({
     "n_feminino": contagem["Feminino"].reindex(produto.columns).to_numpy(),
     "n_masculino": contagem["Masculino"].reindex(produto.columns).to_numpy(),
     "correlacao": correlacao.to_numpy(),
-    "chi2": qui_prod,
-    "p_valor": p_prod,
+    "chi2": [teste.statistic for teste in testes],
+    "p_valor": [teste.pvalue for teste in testes],
 })
 associacao = associacao.sort_values("correlacao", key=lambda s: s.abs(), ascending=False)
 
@@ -81,7 +84,7 @@ print(associacao.to_string(index=False))
 
 # --- Dia da semana com mais compras ---
 df["dia_semana"] = df["Data"].dt.day_of_week.map(DIAS)
-contagem_dias = df["dia_semana"].value_counts().reindex(ORDEM_DIAS)
+contagem_dias = df["dia_semana"].value_counts().reindex(ORDEM_DIAS, fill_value=0)
 dias_df = contagem_dias.rename("compras").reset_index()
 dias_df.columns = ["dia_semana", "compras"]
 dias_df["proporcao"] = dias_df["compras"] / dias_df["compras"].sum()
@@ -118,9 +121,10 @@ print(
 amostra = df[["Data", "Produto", "UF", "Estado_nome", "Valor", "Valor_norm"]].copy()
 amostra["Data"] = amostra["Data"].dt.strftime("%Y-%m-%d %H:%M:%S")
 
-os.makedirs("results", exist_ok=True)
-associacao.to_csv("results/q6_sexo_produto.csv", index=False, encoding="utf-8-sig")
-global_df.to_csv("results/q6_sexo_produto_global.csv", index=False, encoding="utf-8-sig")
-dias_df.to_csv("results/q6_dia_semana.csv", index=False, encoding="utf-8-sig")
-resumo_estado.to_csv("results/q6_valor_estado.csv", index=False, encoding="utf-8-sig")
-amostra.to_csv("results/q6_valor_norm.csv", index=False, encoding="utf-8-sig")
+output_dir = Path(__file__).resolve().parents[1] / "output"
+output_dir.mkdir(exist_ok=True)
+associacao.to_csv(output_dir / "q6_sexo_produto.csv", index=False, encoding="utf-8-sig")
+global_df.to_csv(output_dir / "q6_sexo_produto_global.csv", index=False, encoding="utf-8-sig")
+dias_df.to_csv(output_dir / "q6_dia_semana.csv", index=False, encoding="utf-8-sig")
+resumo_estado.to_csv(output_dir / "q6_valor_estado.csv", index=False, encoding="utf-8-sig")
+amostra.to_csv(output_dir / "q6_valor_norm.csv", index=False, encoding="utf-8-sig")

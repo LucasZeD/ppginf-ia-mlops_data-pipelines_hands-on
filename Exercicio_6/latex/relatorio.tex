@@ -1,0 +1,110 @@
+\documentclass[portuguese]{sbc2025}
+\usepackage{float}
+\usepackage{url}
+\hypersetup{hidelinks}
+\raggedbottom
+\jyear{2026}
+\category{Pipeline de Dados}
+\title[Exercício 6: Automação e orquestração]{Exercício 6: Automação e orquestração de um pipeline de consumo}
+\engtitle{Exercise 6: Automation and orchestration of a spending data pipeline}
+\author[Lucas Zegrine Duarte]{%
+  \affil{\textbf{Lucas Zegrine Duarte} [PUC Minas |
+  \href{mailto:lucas.zegrine@gmail.com}{lucas.zegrine@gmail.com}]}
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\itshape
+    PUC Minas | Pós-graduação em Engenharia de Inteligência Artificial e MLOps}
+}
+\begin{document}
+\begin{frontmatter}
+\maketitle
+\begin{abstract-pt}
+Validaram-se 12 eventos de consumo e cinco registros de clientes. A agregação produziu cinco linhas de atributos e o Isolation Forest sinalizou o cliente 303. A duplicação controlada de um evento permitiu verificar as duas novas tentativas da validação e a interrupção do fluxo.
+\end{abstract-pt}
+\begin{abstract-en}
+Twelve spending events and five customer records were validated. Aggregation produced five feature rows, and Isolation Forest flagged customer 303. A run with a duplicate event verified two validation retries and flow termination.
+\end{abstract-en}
+\begin{pchaves}
+Orquestração, qualidade de dados, detecção de anomalias
+\end{pchaves}
+\begin{keywords}
+Orchestration, data quality, anomaly detection
+\end{keywords}
+\end{frontmatter}
+
+\section{Preparação e execução}
+
+Abrir o PowerShell na pasta \path{Exercicio_6}. Criar um ambiente virtual com \verb|python -m venv .venv| e ativá-lo com \verb|.\.venv\Scripts\Activate.ps1|. Em seguida, executar os comandos abaixo. Utilizou-se Python 3.14.
+
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python pipeline.py --run-date 2026-12-07
+\end{verbatim}
+
+O Prefect inicia um servidor local temporário ao executar o roteiro sem uma API configurada. A opção \path{--run-date} identifica a referência operacional. A leitura abrange todos os registros dos arquivos indicados. Para processar outro lote, informar as entradas por \path{--events} e \path{--customers} e o destino por \path{--output}. Na ausência dessas opções, resolver os caminhos a partir da pasta do programa e usar a data local como referência.
+
+\section{Validação e integração}
+
+Conferem-se os cabeçalhos e os campos obrigatórios dos dois CSVs. Cada evento exige identificador único, cliente cadastrado, data e hora em formato ISO, canal preenchido e valor numérico finito e não negativo. O cadastro exige chave única, segmento e UF preenchidos. A unicidade do cadastro impede a multiplicação de transações durante a integração. A validação da referência impede a perda silenciosa de eventos sem cadastro.
+
+Na integração, consulta-se o cadastro por \path{customer_id} e acrescentam-se o segmento e a UF a cada evento. As 12 transações resultam em 12 linhas integradas. Cada tarefa Prefect recebe o retorno da etapa anterior, o que impede transformar o lote antes de validá-lo. Configuram-se duas novas tentativas para a validação, separadas por dois segundos.
+
+Consultar a Figura~\ref{fig:execucao}.
+
+\section{Atributos e detecção}
+
+Agrupam-se os valores de \path{amount} por \path{customer_id}. Para cada grupo, calculam-se a soma (\path{total_spend}), a média (\path{avg_spend}), a contagem (\path{transactions}) e o maior valor (\path{max_spend}). A unidade de análise passa de evento para cliente com pelo menos uma transação. Para conferir o resultado manualmente, somam-se 900 e 9\,500 para o cliente 303. Obtêm-se total de 10\,400, média de 5\,200, duas transações e máximo de 9\,500.
+
+Ajusta-se o Isolation Forest sobre as quatro colunas numéricas, com semente 42 e contaminação de 0,20. A semente permite repetir a seleção aleatória do modelo. A contaminação define o corte a partir dos escores do lote. A classe $-1$ indica observação sinalizada, com escore negativo na função de decisão. Usou-se o corte para fins didáticos. Uma aplicação operacional exigiria calibrá-lo com mais dados e revisar os alertas para investigar as causas.
+
+\section{Saídas e teste de falha}
+
+A pasta \path{output} contém \path{customer_features.csv}, com cinco linhas de dados, \path{anomalies.csv}, com o cliente 303 e seu escore, e \path{run_manifest.json}. O manifesto registra status, entradas, parâmetros do modelo, data de referência, horários em UTC, duração e volumes por etapa. A taxa de alerta foi de 20\%.
+
+Consultar a Figura~\ref{fig:resultados}.
+
+Para repetir a falha controlada, copiar \path{events.csv} para uma pasta temporária e acrescentar a primeira linha de dados ao final. Informar a cópia em \path{--events} e um destino novo em \path{--output}. Ao esgotar as tentativas, o processo retorna código diferente de zero e o manifesto indica \texttt{failed}, a etapa e a causa. Em um destino novo ficam ausentes os dois CSVs. Ao reutilizar um destino, consultar o manifesto antes de consumir os CSVs, pois a falha pode deixar arquivos da execução anterior.
+
+Consultar a Figura~\ref{fig:falha}.
+
+\onecolumn
+\section{Discussão}
+
+\paragraph{9. Automação e orquestração.}
+Automatizar significa executar uma tarefa por código, como calcular a média por cliente. Orquestrar significa controlar dependências, ordem, novas tentativas e o estado da execução completa.
+
+\paragraph{10. Validação antes da engenharia de atributos.}
+Uma transação duplicada altera a soma, a média e a contagem do cliente. Uma chave duplicada no cadastro pode provocar o mesmo efeito na integração. Interromper o fluxo antes do agrupamento evita que esses erros influenciem as medidas individuais e o corte estimado pelo modelo.
+
+\paragraph{11. Parâmetros.}
+Definir a data e os caminhos por argumentos do terminal ou pelos parâmetros tipados do fluxo em uma implantação Prefect. Ao agendar lotes independentes, usar um diretório de saída por execução para evitar sobreposição dos resultados.
+
+\paragraph{12. Observabilidade.}
+Além das contagens e da duração total, registrar duração por tarefa, novas tentativas, violações por regra, atraso na chegada dos lotes e distribuição dos escores. O histórico permite investigar problemas recorrentes na origem e mudanças no comportamento dos clientes.
+
+\paragraph{8 e 13. IA generativa.}
+Fornecer a uma LLM métricas agregadas e exemplos anonimizados, com acesso de leitura. Usar a resposta para explicar falhas, sugerir testes, levantar hipóteses de investigação ou preparar a documentação. Registrar a versão da LLM e revisar as sugestões. Para propor uma mudança de contrato, validar o esquema e executar testes em ambiente isolado, com aprovação humana antes da publicação. Reservar as credenciais de escrita e a promoção de dados a serviços e pessoas autorizados.
+
+\section{Evidências de execução}
+As figuras reproduzem trechos das mensagens do terminal e dos arquivos gerados.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{execucao.png}
+\caption{Trecho do log da execução com os arquivos fornecidos.}
+\label{fig:execucao}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{resultados.png}
+\caption{Inspeção dos CSVs e das contagens do manifesto após a execução.}
+\label{fig:resultados}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{falha.png}
+\caption{Teste com evento duplicado e conferência do manifesto da falha.}
+\label{fig:falha}
+\end{figure}
+\end{document}

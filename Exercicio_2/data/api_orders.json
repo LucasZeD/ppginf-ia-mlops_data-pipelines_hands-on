@@ -1,0 +1,29 @@
+[
+  {
+    "order_id": 5009,
+    "customer_id": 103,
+    "product": "Notebook",
+    "qty": 1,
+    "unit_price": 3999.0,
+    "order_ts": "2026-11-05T10:00:00",
+    "source": "api"
+  },
+  {
+    "order_id": 5010,
+    "customer_id": 105,
+    "product": "Mouse",
+    "qty": 3,
+    "unit_price": 79.9,
+    "order_ts": "2026-11-05T12:20:00",
+    "source": "api"
+  },
+  {
+    "order_id": 5011,
+    "customer_id": 101,
+    "product": "Monitor",
+    "qty": 2,
+    "unit_price": 1199.0,
+    "order_ts": "2026-11-06T09:30:00",
+    "source": "api"
+  }
+]

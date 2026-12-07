@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
@@ -40,8 +40,11 @@ print("\nParâmetros usados nas fórmulas:")
 print(parametros.to_string(index=False))
 
 print("\nNotas normalizadas (Min-Max) e padronizadas (Z-score):")
-print(resultado.to_string(index=False))
+amostra = resultado.copy()
+amostra.columns = ["Mat.", "Port.", "Mat. MM", "Port. MM", "Mat. Z", "Port. Z"]
+print(amostra.to_string(index=False, float_format="{:.3f}".format))
 
-os.makedirs("results", exist_ok=True)
-resultado.to_csv("results/q3_escalas.csv", index=False, encoding="utf-8-sig")
-parametros.to_csv("results/q3_parametros.csv", index=False, encoding="utf-8-sig")
+output_dir = Path(__file__).resolve().parents[1] / "output"
+output_dir.mkdir(exist_ok=True)
+resultado.to_csv(output_dir / "q3_escalas.csv", index=False, encoding="utf-8-sig")
+parametros.to_csv(output_dir / "q3_parametros.csv", index=False, encoding="utf-8-sig")

@@ -1,0 +1,101 @@
+\documentclass[portuguese]{sbc2025}
+\usepackage{float}
+\usepackage{url}
+\hypersetup{hidelinks}
+\raggedbottom
+
+\jyear{2026}
+\category{Pipeline de Dados}
+\title[Exercício 4: Qualidade dos dados]{Exercício 4: Qualidade dos dados no cadastro de clientes}
+\engtitle{Exercise 4: Data quality in customer records}
+\author[Lucas Zegrine Duarte]{%
+  \affil{\textbf{Lucas Zegrine Duarte} [PUC Minas |
+  \href{mailto:lucas.zegrine@gmail.com}{lucas.zegrine@gmail.com}]}
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\itshape
+    PUC Minas | Pós-graduação em Engenharia de Inteligência Artificial e MLOps}
+}
+
+\begin{document}
+\begin{frontmatter}
+\maketitle
+\begin{abstract-pt}
+Validou-se um lote de dez clientes pelo contrato de dados fornecido. Foram registradas oito violações, quatro delas críticas. As duas ocorrências da chave repetida foram encaminhadas à quarentena e a promoção do lote foi bloqueada.
+\end{abstract-pt}
+\begin{abstract-en}
+A batch of ten customer records was validated against the supplied data contract. Eight violations were recorded, including four critical ones. Both records sharing the duplicated key were quarantined, and batch promotion was blocked.
+\end{abstract-en}
+\begin{pchaves}
+Qualidade de dados, contrato de dados, quarentena
+\end{pchaves}
+\begin{keywords}
+Data quality, data contract, quarantine
+\end{keywords}
+\end{frontmatter}
+
+\section{Preparação e execução}
+
+Abrir o terminal na pasta \path{Exercicio_4}. Instalar o PyYAML para interpretar o contrato e executar o validador com a mesma data de referência da atividade.
+
+\begin{enumerate}
+\item {\small\verb|python -m pip install -r requirements.txt|}
+\item {\small\verb|python qualidade.py --referencia 2026-12-07|}
+\end{enumerate}
+
+A opção \texttt{--referencia} fixa a data de comparação e permite repetir o resultado em outra data. Na ausência da opção, utiliza-se a data local da execução. O programa lê os arquivos em \path{data/} e grava os resultados em \path{output/}. Para confirmar a decisão no PowerShell, consultar \texttt{\$LASTEXITCODE} logo após executar o comando.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{execucao.png}
+\caption{Registro visual da saída real do validador e do código de retorno.}
+\label{fig:execucao}
+\end{figure}
+
+\section{Aplicação do contrato}
+
+\subsection{Leitura do lote e validação estrutural}
+
+Primeiro, lê-se a versão 1.0 de \path{data_contract.yaml} para obter as colunas, os tipos e as regras. Em seguida, compara-se o cabeçalho de \path{customers_quality.csv} com o contrato. Colunas ausentes, adicionais ou repetidas são erros de esquema. A posição física inicial de cada registro é preservada, com o cabeçalho na linha 1, para localizar o dado na origem.
+
+\subsection{Validação dos campos}
+
+Verifica-se a presença dos valores obrigatórios antes de converter os identificadores e as idades em inteiros e as datas no formato AAAA-MM-DD. Em seguida, verificam-se o comprimento mínimo de dois caracteres para o nome, o padrão de e-mail, o intervalo de idade de 18 a 100 anos e a lista de siglas aceita para o estado. Uma célula ausente ou inválida para o tipo interrompe a aplicação das regras dependentes àquela célula. Assim, a idade ausente na linha 8 gera uma falha de obrigatoriedade.
+
+\subsection{Data de cadastro e unicidade}
+
+Comparam-se as datas válidas com a referência adotada. O cadastro na linha 9 tem data de 1º de maio de 2030 e viola \path{no_future_signup}. Depois, contam-se as ocorrências de cada identificador convertido. A chave 209 tem dois e-mails associados nas linhas 10 e 11. Ambas as ocorrências são gravadas em quarentena, pois o contrato não define um critério para escolher o registro correto.
+
+\section{Conferência dos resultados}
+
+Abrir \path{output/quality_report.json} para conferir o estado geral, a criticidade e a contagem por regra. A contagem representa o número de violações. As oito falhas distribuem-se entre e-mail fora do padrão, e-mail ausente, idade abaixo do mínimo, estado não permitido, idade ausente, data futura e duas ocorrências de chave repetida.
+
+Consultar \path{output/quality_errors.csv} para localizar cada regra violada pela linha e pelo detalhe do erro. Conferir em \path{output/quarantine_duplicates.csv} a linha original e os campos completos dos dois registros da chave 209. A Figura~\ref{fig:auditoria} apresenta um recorte desses arquivos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{auditoria.png}
+\caption{Registro visual das linhas com erro e dos registros em quarentena, gerado a partir dos CSVs.}
+\label{fig:auditoria}
+\end{figure}
+
+\section{Decisão de promoção}
+
+O estado \texttt{FAIL} indica a presença de pelo menos uma violação. Para este exercício, classificam-se como críticas as falhas de estrutura, obrigatoriedade, tipo ou unicidade. São quatro falhas críticas no lote, duas de obrigatoriedade e duas de unicidade. O programa grava os arquivos de diagnóstico, marca \path{promotion_allowed} como \texttt{false} e retorna o código 2. Em um fluxo orquestrado, a tarefa de promoção deve depender do sucesso da etapa de validação.
+
+Executaram-se também quatro controles com lotes separados. Um registro válido retornou \texttt{PASS} e código 0. Um e-mail fora do padrão retornou \texttt{FAIL} e código 0, conforme a classificação de criticidade adotada. Uma idade textual e um registro com campos faltantes retornaram \texttt{FAIL} e código 2 em seus respectivos lotes.
+
+\newpage
+\section{Tratamento em produção}
+
+\paragraph{Validação de esquema.}
+Validar o lote na área de entrada com a versão de contrato vinculada ao produtor. Registrar a versão, o identificador do lote e as falhas de formato, tipo, obrigatoriedade e chave. Condicionar a publicação na camada de consumo à ausência de violações críticas.
+
+\paragraph{Evolução de esquema.}
+Versionar mudanças planejadas e testar a compatibilidade com os consumidores. Ao adicionar uma coluna opcional, publicar uma revisão do contrato e alinhar a ativação com os leitores, pois o validador aplica a lista exata de colunas da versão em uso. Alterações incompatíveis, como renomear uma coluna obrigatória, exigem uma nova versão, período de transição e migração dos consumidores.
+
+\paragraph{Desvio de esquema.}
+Comparar o cabeçalho e os tipos observados com a versão esperada em cada execução. Se a origem publicar a idade como texto ou remover uma coluna sem mudança de contrato, manter o lote na área de entrada, emitir alerta com a diferença observada e identificar o produtor. Reprocessar o lote após corrigir a origem ou aprovar uma nova versão.
+
+\end{document}

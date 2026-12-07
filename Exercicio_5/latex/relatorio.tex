@@ -1,0 +1,89 @@
+\documentclass[portuguese]{sbc2025}
+\usepackage{float}
+\usepackage{url}
+\hypersetup{hidelinks,pdftitle={Exercício 5 - Feature Engineering e Feature Store},pdfauthor={Lucas Zegrine Duarte}}
+\raggedbottom
+\jyear{2026}
+\category{Pipeline de Dados}
+\title[Exercício 5]{Exercício 5: Feature Engineering e Feature Store}
+\engtitle{Exercise 5: Feature Engineering and Feature Store}
+\author[Lucas Zegrine Duarte]{%
+  \affil{\textbf{Lucas Zegrine Duarte} [PUC Minas |
+  \href{mailto:lucas.zegrine@gmail.com}{lucas.zegrine@gmail.com} |
+  Matrícula 1327493]}
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\itshape
+    PUC Minas | Pós-graduação em Engenharia de Inteligência Artificial e MLOps}
+}
+\newcommand{\captura}[2]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=\columnwidth]{figuras/#1.png}
+  \caption{#2}\end{figure}%
+}
+\begin{document}
+\begin{frontmatter}
+\maketitle
+\begin{abstract-pt}
+Aplicaram-se codificação, seleção de atributos, mudanças de escala e transformações em seis questões. Com mil transações, examinou-se a associação entre sexo e produto, contaram-se compras por dia e normalizaram-se valores por unidade federativa.
+\end{abstract-pt}
+\begin{abstract-en}
+Six exercises apply encoding, feature selection, scaling and transformations. One thousand transactions are used to examine the association between sex and product, count purchases by weekday and scale values within each state.
+\end{abstract-en}
+\begin{pchaves}
+Engenharia de atributos, seleção de atributos, normalização
+\end{pchaves}
+\begin{keywords}
+Feature engineering, feature selection, normalization
+\end{keywords}
+\end{frontmatter}
+
+\section*{Preparação e execução}
+Na pasta \path{Exercicio_5}, criar e ativar um ambiente virtual. Instalar as dependências com \texttt{python -m pip install -r}\allowbreak\ \path{requirements.txt}. Executar \verb|python scripts/q1.py| e repetir para \path{q2.py} até \path{q6.py}. Os CSVs são gravados em \path{output/}. As figuras registram trechos da saída real.
+
+\section{Questão 1 — Codificação one-hot}
+\textbf{Enunciado.} Um e-commerce registra Eletrônicos, Roupas, Eletrodomésticos, Eletrônicos, Livros, Roupas e Livros, nessa ordem. Aplicar codificação one-hot para representar as categorias numericamente.
+
+\textbf{Execução e resposta.} Criar uma coluna por categoria com \texttt{get\_dummies}. Marcar 1 na categoria da linha e 0 nas demais. Conferir em \path{q1.csv} que a matriz contém sete linhas, quatro colunas e soma 1 em cada linha.
+\captura{q1}{Indicadores binários gerados para as quatro categorias.}
+
+\section{Questão 2 — Seleção de atributos}
+\textbf{Enunciado.} Dado tamanho (150, 120, 180, 130, 160), quartos (3, 2, 4, 3, 4), preço (200000, 180000, 250000, 190000, 220000) e localização (Norte, Leste, Oeste, Sul, Centro), selecionar os atributos mais relevantes para o negócio.
+
+\textbf{Execução e resposta.} Usar preço como alvo e converter localização em cinco indicadores. Aplicar \texttt{SelectKBest} com \texttt{f\_regression} e $k=2$. Tamanho ($F=54{,}56$) e Quartos ($F=10{,}62$) têm as maiores associações lineares individuais com o preço nesta amostra. Consultar \path{q2_feature_rank.csv} e \path{q2_feature_selection.csv}.
+\captura{q2}{Ranking por estatística $F$ e atributos selecionados.}
+
+\section{Questão 3 — Min-Max e Z-score}
+\textbf{Enunciado.} Aplicar Min-Max e Z-score às notas de Matemática (85, 92, 78, 96, 88, na faixa de 0 a 100) e Português (7, 5, 8, 9, 6, na faixa de 0 a 10) para colocá-las na mesma escala e distribuição.
+
+\textbf{Execução e resposta.} Ajustar os parâmetros por disciplina. Min-Max aplica $(x-\min)/(\max-\min)$ com os extremos observados. Z-score subtrai a média e divide pelo desvio padrão populacional. Por exemplo, 85 em Matemática vira $0{,}389$ e $-0{,}456$, respectivamente. Z-score iguala média e desvio e preserva o formato de cada distribuição. Conferir \path{q3_parametros.csv} e \path{q3_escalas.csv}.
+\captura{q3}{Parâmetros e notas transformadas.}
+
+\section{Questão 4 — Transformação não linear}
+\textbf{Enunciado.} Criar atributos não lineares que capturem relações entre as notas de Matemática (8, 7, 9, 6, 8), as de Português (7, 6, 8, 5, 7) e a satisfação com o curso (4, 3, 5, 2, 4).
+
+\textbf{Execução e resposta.} Aplicar \texttt{PolynomialFeatures} de grau 2, com \texttt{include\_bias=False}. O CSV \path{q4_polynomial.csv} contém as três entradas, três quadrados e três produtos entre pares. Na primeira observação, $8 \times 4=32$ e $7 \times 4=28$ representam interações entre cada nota e a satisfação.
+\captura{q4}{Quadrados e interações de grau 2.}
+
+\section{Questão 5 — Transformação linear}
+\textbf{Enunciado.} Criar atributos com uma transformação linear que relacione a idade (28, 35, 45, 22, 31) aos produtos comprados (5, 9, 7, 3, 6).
+
+\textbf{Execução e resposta.} Ajustar uma regressão linear simples com idade como entrada e compras como alvo. Aplicar a transformação afim $\hat y=b_0+b_1x$ e gravar a estimativa em \path{q5_transformacao_linear.csv}. A inclinação positiva faz a estimativa crescer com a idade. A correlação de Pearson entre as duas colunas originais é aproximadamente $0{,}729$. A reta descreve as cinco observações.
+\captura{q5}{Equação ajustada, estimativas por idade e correlação observada.}
+
+\section{Questão 6 — Transações bancárias}
+\textbf{Enunciado.} Usar \path{transacoes_bancarias.csv} para investigar associações entre sexo e tipo de produto, identificar o dia com mais compras (domingo a sábado) e dimensionar os valores por estado de 0 a 1.
+
+\subsection{Sexo e tipo de produto}
+Converter o sexo em indicador (Feminino = 1) e cada produto em coluna binária. Correlacionar os indicadores e aplicar qui-quadrado na tabela completa e na tabela de presença ou ausência de cada produto por sexo. Cafeteira tem a maior correlação absoluta ($r\approx0{,}045$). O teste global ($p\approx0{,}880$, $V$ de Cramér $\approx0{,}110$) mostra associação fraca na amostra, sem evidência para rejeitar independência a 5\%. Conferir \path{q6_sexo_produto.csv} e \path{q6_sexo_produto_global.csv}.
+\captura{q6_sexo}{Teste global e recorte do ranking de correlações.}
+
+\subsection{Compras por dia da semana}
+Converter \texttt{Data} em data e hora, extrair o dia da semana e contar transações em cada dia. Sábado lidera com 163 compras (16,3\%). Conferir as sete contagens em \path{q6_dia_semana.csv}.
+\captura{q6_dias}{Contagem por dia e identificação do maior volume.}
+
+\subsection{Valor normalizado por estado}
+Extrair a UF do par de sigla e nome e calcular mínimo e máximo de \texttt{Valor} por UF. Aplicar o Min-Max dentro de cada grupo. Para uma UF com valores constantes, atribuir 0 ao grupo. As 27 UFs da base atingem ambos os extremos. Em Minas Gerais, $1178{,}04$ vira 0 e $9617{,}76$ vira 1. Conferir \path{q6_valor_estado.csv} e as mil linhas em \path{q6_valor_norm.csv}.
+\captura{q6_uf}{Recorte dos extremos por UF e conferência das faixas.}
+\end{document}

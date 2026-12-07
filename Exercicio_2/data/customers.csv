@@ -1,0 +1,7 @@
+customer_id,name,email,city,updated_at
+101,Ana Souza,ana.souza@email.com,Belo Horizonte,2026-10-01T09:00:00
+102,Bruno Lima,bruno.lima@email.com,São Paulo,2026-10-02T10:30:00
+103,Carla Mendes,carla.mendes@email.com,Rio de Janeiro,2026-10-03T14:20:00
+104,Diego Alves,diego.alves@email.com,Curitiba,2026-10-04T08:15:00
+105,Elisa Rocha,elisa.rocha@email.com,Belo Horizonte,2026-10-05T16:45:00
+106,Felipe Costa,felipe.costa@email.com,Brasília,2026-10-06T11:10:00

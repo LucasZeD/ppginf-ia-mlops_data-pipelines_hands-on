@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 
 import pandas as pd
 from sklearn.preprocessing import PolynomialFeatures
@@ -20,7 +20,10 @@ nomes = poly.get_feature_names_out(df.columns)
 df_poly = pd.DataFrame(transformado, columns=nomes)
 
 print("\nFeatures polinomiais (grau 2):")
-print(df_poly.to_string(index=False))
+amostra = df_poly.copy()
+amostra.columns = ["Mat", "Port", "Sat", "Mat^2", "Mat*Port", "Mat*Sat", "Port^2", "Port*Sat", "Sat^2"]
+print(amostra.to_string(index=False, float_format="{:.0f}".format))
 
-os.makedirs("results", exist_ok=True)
-df_poly.to_csv("results/q4_polynomial.csv", index=False, encoding="utf-8-sig")
+output_dir = Path(__file__).resolve().parents[1] / "output"
+output_dir.mkdir(exist_ok=True)
+df_poly.to_csv(output_dir / "q4_polynomial.csv", index=False, encoding="utf-8-sig")

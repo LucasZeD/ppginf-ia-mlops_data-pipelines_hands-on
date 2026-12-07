@@ -1,0 +1,157 @@
+\documentclass[portuguese]{sbc2025}
+\usepackage{float}
+\graphicspath{{figuras/}}
+
+\jyear{2026}
+\category{Pipeline de Dados}
+\title[Exercício 2 Ingestão e integração]{Exercício 2 Ingestão e integração de dados}
+\engtitle{Exercise 2 Data ingestion and integration}
+\author[Lucas Zegrine Duarte]{%
+  \affil{\textbf{Lucas Zegrine Duarte} [PUC Minas |
+  \href{mailto:lucas.zegrine@gmail.com}{lucas.zegrine@gmail.com}]}
+}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\itshape
+    PUC Minas P\'os-gradua\c{c}\~ao em Engenharia de Intelig\^encia Artificial e MLOps}
+}
+\addtolength{\textheight}{42pt}
+\begin{document}
+\begin{frontmatter}
+\maketitle
+\begin{abstract-pt}
+Integrar clientes e pedidos de fontes heterogêneas com Python e verificar a rastreabilidade e a idempotência da carga.
+\end{abstract-pt}
+\begin{abstract-en}
+Integrate customer and order data from heterogeneous sources using Python and verify traceability and idempotency.
+\end{abstract-en}
+\begin{pchaves}
+Ingestão de dados, integração de dados, idempotência
+\end{pchaves}
+\begin{keywords}
+Data ingestion, data integration, idempotency
+\end{keywords}
+\end{frontmatter}
+
+\section{Preparar e executar a carga}
+
+Abrir um terminal na pasta \texttt{Exercicio\_2}. Utilizar Python
+3.10 ou superior e executar \texttt{python ingestao.py}. Manter os
+arquivos de entrada na pasta \texttt{data/} e o script relacional em
+\path{scripts/init_db.sql}. Consultar as duas saídas na pasta
+\texttt{output/}. Utilizar apenas módulos da biblioteca padrão.
+
+\section{Ler as fontes}
+
+\paragraph{CSV.}
+Ler \path{customers.csv} e \path{orders.csv} com \texttt{csv.DictReader}.
+Associar os valores ao cabeçalho para obter um dicionário por linha.
+Converter os valores textuais para os tipos do esquema na etapa seguinte.
+
+\paragraph{JSON.}
+Carregar \path{api_orders.json} e \path{nosql_customers.json} com
+\texttt{json.load}. Interpretar cada elemento da lista como um registro.
+Ler os preços diretamente como \texttt{Decimal}. Extrair os campos
+\texttt{channel} e \texttt{newsletter} do objeto \texttt{preferences}
+para duas colunas no CSV de clientes.
+
+\paragraph{SQL.}
+Criar um banco SQLite em memória com \texttt{sqlite3.connect}.
+Executar o arquivo SQL fornecido com \texttt{executescript} para
+criar e popular as tabelas. Consultar as tabelas de clientes e pedidos
+com \texttt{SELECT} e converter cada linha retornada em dicionário.
+Fechar a conexão após a leitura.
+
+\section{Normalizar os registros}
+
+Converter identificadores e quantidades para inteiros positivos.
+Remover espaços excedentes do texto, converter os e-mails para
+minúsculas e os nomes de produtos para maiúsculas. Converter as datas
+com \texttt{datetime.fromisoformat} e exportar em formato ISO 8601.
+Preservar campos opcionais ausentes como células vazias.
+
+Validar o preço como decimal finito e não negativo, com precisão de
+centavos. Exportar os valores com duas casas decimais. Na Figura~\ref{fig:amostras},
+observar o produto \texttt{NOTEBOOK}, o preço \texttt{4200.00} e a data
+\texttt{2026-11-01T09:10:00}. Observar também o cliente 107, com
+canal \texttt{app} e inscrição \texttt{true}, extraídos do documento NoSQL.
+
+\section{Integrar e validar}
+
+Indexar clientes por \texttt{customer\_id} e pedidos por
+\texttt{order\_id}. Reunir as origens de registros equivalentes
+no campo \texttt{source}. Rejeitar chaves repetidas com valores
+divergentes e informar o arquivo ou tabela e a posição do registro.
+
+Verificar se cada pedido referencia um cliente integrado antes de
+gravar os arquivos. Encerrar a execução com mensagem de erro ao
+encontrar uma referência ausente ou um registro inválido.
+
+\section{Gravar e conferir o resultado}
+
+Ordenar as linhas pela chave de cada entidade. Escrever o cabeçalho
+e os registros em um arquivo temporário e substituir o CSV de destino
+depois de concluir a escrita. Reexecutar o pipeline com as mesmas
+entradas e comparar os hashes dos arquivos com \texttt{Get-FileHash},
+conforme a Figura~\ref{fig:execucao}. Interpretar o resultado
+\texttt{True} como igualdade das saídas entre as duas execuções.
+
+Conferir as contagens por origem com \texttt{Import-Csv} e
+\texttt{Group-Object}, conforme a Figura~\ref{fig:origens}.
+Identificar 10 clientes e 13 pedidos. Contabilizar 8 pedidos do CSV,
+3 da API e 2 do SQL. Considerar a expectativa de 14 pedidos
+condicionada à presença do registro relacional adicional citado no
+enunciado. O script fornecido contém dois pedidos.
+
+\section{Questões do enunciado}
+
+\paragraph{Carga incremental.}
+Preferir a API de pedidos quando oferecer cursor de alterações ou
+filtro por data de atualização. Persistir o cursor após concluir o lote.
+Ao utilizar filtro temporal, reconsultar uma janela de sobreposição e
+deduplicar pela chave. Neste exercício, processar o JSON estático por
+carga completa.
+
+\paragraph{Estrutura das fontes.}
+Representar registros em linhas e colunas planas no CSV. Utilizar
+objetos aninhados e tipos como booleanos no JSON. Consultar dados
+relacionais por SQL e empregar tabelas com esquema e chaves declarados.
+
+\paragraph{Duplicidade e idempotência.}
+Normalizar antes de comparar pela chave. Consolidar registros
+equivalentes e rejeitar divergências explícitas. Substituir o conteúdo
+da saída a cada carga completa e conferir a igualdade por hash.
+
+\paragraph{Metadados do lote.}
+Registrar identificador, origem, arquivo ou tabela, início e término
+em UTC, versão do esquema e do pipeline, tipo de carga, cursor ou
+intervalo consultado, contagem de leituras, aceitações, duplicidades e
+rejeições, falhas e status final. Registrar o hash das entradas quando
+estiverem disponíveis como arquivos.
+
+\onecolumn
+\section{Evid\^encias de execu\c{c}\~ao}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.90\textwidth]{execucao.png}
+\caption{Saída do PowerShell para duas execuções e comparação dos hashes.}
+\label{fig:execucao}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.90\textwidth]{amostras.png}
+\caption{Linhas dos CSVs para conferir o esquema e a padronização.}
+\label{fig:amostras}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.90\textwidth]{origens.png}
+\caption{Contagem de clientes e pedidos agrupados pelo campo de origem.}
+\label{fig:origens}
+\end{figure}
+
+\end{document}

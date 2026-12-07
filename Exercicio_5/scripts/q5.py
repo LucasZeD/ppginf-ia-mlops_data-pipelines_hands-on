@@ -1,6 +1,7 @@
-import os
+from pathlib import Path
 
 import pandas as pd
+from sklearn.linear_model import LinearRegression
 
 data = {
     "Idade": [28, 35, 45, 22, 31],
@@ -9,12 +10,17 @@ data = {
 
 df = pd.DataFrame(data)
 
-# feature de interação: a aula lista esse produto entre as transformações lineares
-df["Idade_x_Produtos"] = df["Idade"] * df["Produtos_Comprados"]
+# Ajustar uma reta para transformar a idade em uma estimativa de compras.
+idade = df[["Idade"]]
+modelo = LinearRegression().fit(idade, df["Produtos_Comprados"])
+df["Compras_estimadas"] = modelo.predict(idade)
 
 correlacao = df["Idade"].corr(df["Produtos_Comprados"])
 
-print("Features com a interação linear:")
+print(
+    f"Compras estimadas = {modelo.intercept_:.6f} "
+    f"+ {modelo.coef_[0]:.6f} * Idade"
+)
 print(df.to_string(index=False))
 print(f"\nCorrelação de Pearson (Idade, Produtos_Comprados): {correlacao:.6f}")
 
@@ -23,6 +29,7 @@ resumo = pd.DataFrame({
     "pearson": [correlacao],
 })
 
-os.makedirs("results", exist_ok=True)
-df.to_csv("results/q5_interacao.csv", index=False, encoding="utf-8-sig")
-resumo.to_csv("results/q5_correlacao.csv", index=False, encoding="utf-8-sig")
+output_dir = Path(__file__).resolve().parents[1] / "output"
+output_dir.mkdir(exist_ok=True)
+df.to_csv(output_dir / "q5_transformacao_linear.csv", index=False, encoding="utf-8-sig")
+resumo.to_csv(output_dir / "q5_correlacao.csv", index=False, encoding="utf-8-sig")

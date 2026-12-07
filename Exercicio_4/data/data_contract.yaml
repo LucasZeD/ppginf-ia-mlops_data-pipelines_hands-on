@@ -1,0 +1,16 @@
+dataset: customers
+version: "1.0"
+keys:
+  - customer_id
+columns:
+  customer_id: {type: integer, nullable: false}
+  name: {type: string, nullable: false, min_length: 2}
+  email: {type: string, nullable: false, regex: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"}
+  age: {type: integer, nullable: false, min: 18, max: 100}
+  state: {type: string, nullable: false, allowed: [AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO]}
+  signup_date: {type: date, nullable: false}
+quality_rules:
+  - name: no_future_signup
+    expression: signup_date <= today
+  - name: unique_customer_id
+    expression: customer_id is unique

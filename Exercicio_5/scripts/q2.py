@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 import pandas as pd
 from sklearn.feature_selection import SelectKBest, f_regression
 
@@ -33,11 +33,12 @@ results = pd.DataFrame({
 results = results.sort_values("f_value", ascending=False)
 
 # export
-os.makedirs("results", exist_ok=True)
-results.to_csv("results/q2_feature_rank.csv", index=False, encoding="utf-8-sig")
+output_dir = Path(__file__).resolve().parents[1] / "output"
+output_dir.mkdir(exist_ok=True)
+results.to_csv(output_dir / "q2_feature_rank.csv", index=False, encoding="utf-8-sig")
 
 selected_feats = x.loc[:, selector.get_support()]
-selected_feats.to_csv("results/q2_feature_selection.csv", index=False, encoding="utf-8-sig")
+selected_feats.to_csv(output_dir / "q2_feature_selection.csv", index=False, encoding="utf-8-sig")
 
 print("\nFeature ranking:")
 print(results.to_string(index=False))

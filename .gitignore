@@ -1,3 +1,45 @@
 roadmap.pdf
 
 .venv/
+__pycache__/
+[Dd]esktop.ini
+
+# Ignorar arquivos auxiliares de compilação dos relatórios
+/Exercicio_2/latex/*.aux
+/Exercicio_2/latex/*.log
+/Exercicio_2/latex/*.out
+/Exercicio_2/latex/*.fls
+/Exercicio_2/latex/*.fdb_latexmk
+/Exercicio_2/latex/*.synctex.gz
+/Exercicio_2/latex/*.pdf
+/Exercicio_4/latex/*.aux
+/Exercicio_4/latex/*.log
+/Exercicio_4/latex/*.out
+/Exercicio_4/latex/*.fls
+/Exercicio_4/latex/*.fdb_latexmk
+/Exercicio_4/latex/*.synctex.gz
+/Exercicio_4/latex/*.pdf
+
+# Exercicio 5: resultados locais e auxiliares do LaTeX
+/Exercicio_5/output/*
+!/Exercicio_5/output/.gitkeep
+/Exercicio_5/latex/*.aux
+/Exercicio_5/latex/*.log
+/Exercicio_5/latex/*.out
+/Exercicio_5/latex/*.fls
+/Exercicio_5/latex/*.fdb_latexmk
+/Exercicio_5/latex/*.synctex.gz
+/Exercicio_5/latex/*.pdf
+
+# Ignorar artefatos auxiliares do relatório do exercício 6
+/Exercicio_6/latex/*.aux
+/Exercicio_6/latex/*.log
+/Exercicio_6/latex/*.out
+/Exercicio_6/latex/*.fls
+/Exercicio_6/latex/*.fdb_latexmk
+/Exercicio_6/latex/*.synctex.gz
+/Exercicio_6/latex/*.pdf
+/Exercicio_6/.prefect/
+
+# Ignorar pacotes de entrega gerados localmente
+/Exercicio_*/Entrega_Exercicio_*.zip

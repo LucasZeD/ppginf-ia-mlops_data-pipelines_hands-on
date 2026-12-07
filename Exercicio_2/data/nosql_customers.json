@@ -1,0 +1,22 @@
+[
+  {
+    "customer_id": 107,
+    "name": "Gustavo Reis",
+    "email": "gustavo@email.com",
+    "city": "Salvador",
+    "preferences": {
+      "channel": "app",
+      "newsletter": true
+    }
+  },
+  {
+    "customer_id": 108,
+    "name": "Helena Dias",
+    "email": "helena@email.com",
+    "city": "Recife",
+    "preferences": {
+      "channel": "web",
+      "newsletter": false
+    }
+  }
+]
