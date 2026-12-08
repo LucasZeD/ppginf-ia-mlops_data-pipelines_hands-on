@@ -1,4 +1,4 @@
-# Exercício 5 — Feature Engineering e Feature Store
+# Exercício 5: Feature Engineering e Feature Store
 
 Na pasta do exercício, criar o ambiente e executar as seis questões no PowerShell.
 

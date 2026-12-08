@@ -54,11 +54,11 @@ Ative o ambiente com `.\.venv\Scripts\Activate.ps1` no PowerShell ou `source .ve
 python -m pip install -r requirements.txt
 ```
 
-### Exercício 1 — Arquiteturas e fundamentos
+### Exercício 1: Arquiteturas e fundamentos
 
 Abrir a [resolução em Word](Exercicio_1/LucasZegrineDuarte_Exercicio_1-Arquiteturas_e_fundamentos_de_pipelines_de_dados.docx). A atividade é teórica.
 
-### Exercício 2 — Ingestão e integração
+### Exercício 2: Ingestão e integração
 
 Usar Python 3.10 ou superior. O script usa a biblioteca padrão e grava os CSVs em `Exercicio_2/output/`.
 
@@ -66,11 +66,11 @@ Usar Python 3.10 ou superior. O script usa a biblioteca padrão e grava os CSVs 
 python Exercicio_2/ingestao.py
 ```
 
-### Exercício 3 — Transformação e armazenamento
+### Exercício 3: Transformação e armazenamento
 
 Pendente, aguardando o enunciado.
 
-### Exercício 4 — Qualidade dos dados
+### Exercício 4: Qualidade dos dados
 
 ```sh
 python qualidade.py --referencia 2026-12-07
@@ -78,7 +78,7 @@ python qualidade.py --referencia 2026-12-07
 
 Com o lote fornecido, o código de saída 2 indica o bloqueio esperado por violações críticas. Consultar os diagnósticos em `output/`.
 
-### Exercício 5 — Feature Engineering e Feature Store
+### Exercício 5: Feature Engineering e Feature Store
 
 ```sh
 python feature_engineering.py
@@ -86,7 +86,7 @@ python feature_engineering.py
 
 O script executa as seis questões e grava os CSVs em `output/`.
 
-### Exercício 6 — Automação e orquestração
+### Exercício 6: Automação e orquestração
 
 ```sh
 python pipeline.py --run-date 2026-12-07
