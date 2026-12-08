@@ -1,10 +1,6 @@
 <p align="center">
   <a href="#percurso">Percurso</a>
    · 
-  <a href="#exercício-2">Exercício 2</a>
-   · 
-  <a href="#exercício-5">Exercício 5</a>
-   · 
   <a href="#como-rodar">Como rodar</a>
    · 
   <a href="#mapa-do-repositório">Mapa</a>
@@ -21,7 +17,6 @@
   <img alt="Python 3.14" src="https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white">
   <img alt="pandas" src="https://img.shields.io/badge/pandas-análise-150458?logo=pandas&logoColor=white">
   <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-transformação-F7931E?logo=scikitlearn&logoColor=white">
-  <img alt="Exercício 5" src="https://img.shields.io/badge/exerc%C3%ADcio_5-conclu%C3%ADdo-2ea44f">
 </p>
 
 O percurso sai da arquitetura do pipeline, passa por ingestão e armazenamento, e chega na construção das variáveis que um modelo consegue usar. O [Exercício 2](#exercício-2) integra clientes e pedidos. O [Exercício 5](#exercício-5) reúne seis questões sobre feature engineering.
