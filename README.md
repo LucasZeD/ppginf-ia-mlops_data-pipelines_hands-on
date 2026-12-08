@@ -1,18 +1,18 @@
 <p align="center">
   <a href="#percurso">Percurso</a>
   &nbsp;·&nbsp;
-  <a href="#exercicio-5">Exercício 5</a>
+  <a href="#exercício-5">Exercício 5</a>
   &nbsp;·&nbsp;
   <a href="#como-rodar">Como rodar</a>
   &nbsp;·&nbsp;
-  <a href="#mapa-do-repositorio">Mapa</a>
+  <a href="#mapa-do-repositório">Mapa</a>
 </p>
 
 <h1 align="center">Pipeline de Dados</h1>
 
 <p align="center">
   Repositório da disciplina na pós em Engenharia de IA e MLOps.<br>
-  Material de aula, exercícios e o relatório de feature engineering.
+  Exercícios, scripts e relatórios da disciplina.
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
   <img alt="Exercício 5" src="https://img.shields.io/badge/exerc%C3%ADcio_5-conclu%C3%ADdo-2ea44f">
 </p>
 
-O percurso sai da arquitetura do pipeline, passa por ingestão e armazenamento, e chega na construção das variáveis que um modelo consegue usar. O [Exercício 5](#exercicio-5) é a entrega fechada: seis questões, scripts reprodutíveis e o [relatório em PDF](Exercicio_5/Relatorio_Exercicio_5.pdf).
+O percurso sai da arquitetura do pipeline, passa por ingestão e armazenamento, e chega na construção das variáveis que um modelo consegue usar. O [Exercício 5](#exercício-5) é a entrega fechada: seis questões, scripts reprodutíveis e o [relatório em PDF](Exercicio_5/Relatorio_Exercicio_5.pdf).
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ flowchart LR
 
 ## Percurso
 
-Os exercícios 1, 2, 4, 5 e 6 foram entregues no Canvas. O Exercício 3 está pendente, aguardando o enunciado.
+Os exercícios 1, 2, 4, 5 e 6 foram entregues. O Exercício 3 está pendente, aguardando o enunciado.
 
 | Aula | Tema | Material | Entrega |
 | --- | --- | --- | --- |
@@ -52,8 +52,6 @@ Os exercícios 1, 2, 4, 5 e 6 foram entregues no Canvas. O Exercício 3 está pe
 
 O ponto de partida: o que compõe um pipeline, de onde o dado entra e como as etapas se encadeiam antes de qualquer modelo.
 
-- [Apresentação](<Canvas/Aula 1 - Arquiteturas e fundamentos de pipelines de dados/Apresentação/Aula 1 - Arquiteturas e fundamentos de pipelines de dados.pdf>)
-- [Enunciado](<Canvas/Aula 1 - Arquiteturas e fundamentos de pipelines de dados/Exercícios/Exercício 1 - Arquiteturas e fundamentos de pipelines de dados.docx>)
 - [Resolução entregue](Exercicio_1/LucasZegrineDuarte_Exercicio_1-Arquiteturas_e_fundamentos_de_pipelines_de_dados.docx).
 
 </details>
@@ -65,7 +63,6 @@ O ponto de partida: o que compõe um pipeline, de onde o dado entra e como as et
 
 Como o dado chega e como fontes diferentes passam a conviver no mesmo fluxo.
 
-- [Apresentação](<Canvas/Aula 2 - Ingestão e integração de dados/Apresentação/Aula 2 - Ingestão e integração de dados.pdf>)
 - A resolução fica em `Exercicio_2/`.
 
 </details>
@@ -77,7 +74,6 @@ Como o dado chega e como fontes diferentes passam a conviver no mesmo fluxo.
 
 A etapa em que o dado bruto vira um conjunto consultável, com forma e lugar definidos.
 
-- [Apresentação](<Canvas/Aula 3 - Transformação e armazenamento de dados/Apresentação/Aula 3 - Transformação e armazenamento de dados.pdf>)
 - Exercício pendente, aguardando o enunciado.
 
 </details>
@@ -89,10 +85,8 @@ A etapa em que o dado bruto vira um conjunto consultável, com forma e lugar def
 
 Criar, reescalar, selecionar e publicar variáveis para o modelo. A entrega correspondente está na seção seguinte.
 
-- [Apresentação](<Canvas/Aula 5 - Feature Engineering e Feature Stores/Apresentação/Aula 5 - Feature Engineering e Feature Stores.pdf>)
-- [Enunciado](<Canvas/Aula 5 - Feature Engineering e Feature Stores/Exercícios/Exercício 5 - Feature engineering e feature store.docx>)
-- [Base de transações](<Canvas/Aula 5 - Feature Engineering e Feature Stores/Material de apoio/Bases de dados/transacoes_bancarias.csv>)
-- Cópia de trabalho da aula em [`Exercicio_5/material/`](Exercicio_5/material)
+- [Enunciado](Exercicio_5/Enunciado.docx)
+- [Base de transações](Exercicio_5/data/transacoes_bancarias.csv)
 
 </details>
 
@@ -191,19 +185,12 @@ O relatório é compilado a partir de `Exercicio_5/latex/` com `latexmk` ou `pdf
 
 ```text
 .
-├── Canvas/                          aulas, enunciados e bases
-│   ├── Aula 1 - Arquiteturas e fundamentos de pipelines de dados
-│   ├── Aula 2 - Ingestão e integração de dados
-│   ├── Aula 3 - Transformação e armazenamento de dados
-│   └── Aula 5 - Feature Engineering e Feature Stores
-├── Exercicio_1/ … Exercicio_4/      reservadas para as entregas
-└── Exercicio_5/
-    ├── feature_engineering.py
-    ├── output/             CSVs gerados
-    ├── data/transacoes_bancarias.csv
-    ├── latex/                       fonte do relatório
-    ├── material/                    cópia da aula 5
-    └── Relatorio_Exercicio_5.pdf
+├── Exercicio_1/  Resolução em Word
+├── Exercicio_2/  ingestao.py, dados e relatório
+├── Exercicio_3/  Aguardando enunciado
+├── Exercicio_4/  qualidade.py, contrato de dados e relatório
+├── Exercicio_5/  feature_engineering.py, dados e relatório
+└── Exercicio_6/  pipeline.py, dados e relatório
 ```
 
 <p align="center">
