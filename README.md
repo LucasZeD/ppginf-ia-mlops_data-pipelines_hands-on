@@ -174,23 +174,73 @@ Base [`transacoes_bancarias.csv`](Exercicio_5/data/transacoes_bancarias.csv): da
 
 ## Como rodar
 
-Na pasta `Exercicio_5`:
+Os comandos de cada exercício partem da raiz do repositório.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+### Exercício 1 — Arquiteturas e fundamentos
+
+Abrir a [resolução em Word](Exercicio_1/LucasZegrineDuarte_Exercicio_1-Arquiteturas_e_fundamentos_de_pipelines_de_dados.docx). A atividade é teórica.
+
+### Exercício 2 — Ingestão e integração
+
+Usar Python 3.10 ou superior. O script usa a biblioteca padrão e grava os CSVs em `Exercicio_2/output/`.
+
+```sh
+python Exercicio_2/ingestao.py
 ```
 
-Executar as seis questões com o comando abaixo.
+### Exercício 3 — Transformação e armazenamento
 
-```bash
+Pendente, aguardando o enunciado.
+
+### Exercício 4 — Qualidade dos dados
+
+```sh
+cd Exercicio_4
+python -m venv .venv
+```
+
+Ativar o ambiente com `.\.venv\Scripts\Activate.ps1` no PowerShell ou `source .venv/bin/activate` no Linux e no macOS. Depois, executar:
+
+```sh
+python -m pip install -r requirements.txt
+python qualidade.py --referencia 2026-12-07
+```
+
+Com o lote fornecido, o código de saída 2 indica o bloqueio esperado por violações críticas. Consultar os diagnósticos em `output/`.
+
+### Exercício 5 — Feature Engineering e Feature Store
+
+```sh
+cd Exercicio_5
+python -m venv .venv
+```
+
+Ativar o ambiente com o comando indicado no Exercício 4. Depois, executar:
+
+```sh
+python -m pip install -r requirements.txt
 python feature_engineering.py
 ```
 
-Dependências, em [`requirements.txt`](Exercicio_5/requirements.txt): `pandas`, `scikit-learn` e `scipy`. O ambiente virtual não entra no Git.
+O script executa as seis questões e grava os CSVs em `output/`.
 
-O relatório é compilado a partir de `Exercicio_5/latex/` com `latexmk` ou `pdflatex`. O PDF já gerado está em [`Relatorio_Exercicio_5.pdf`](Exercicio_5/Relatorio_Exercicio_5.pdf).
+### Exercício 6 — Automação e orquestração
+
+```sh
+cd Exercicio_6
+python -m venv .venv
+```
+
+Ativar o ambiente com o comando indicado no Exercício 4. Depois, executar:
+
+```sh
+python -m pip install -r requirements.txt
+python pipeline.py --run-date 2026-12-07
+```
+
+O Prefect orquestra a execução. Os CSVs e o manifesto da execução ficam em `output/`.
+
+Para recompilar os relatórios dos exercícios 2, 4, 5 e 6, executar `latexmk -pdf relatorio.tex` na pasta `latex/` do exercício. Os PDFs de entrega estão vinculados no [Percurso](#percurso).
 
 ## Mapa do repositório
 
