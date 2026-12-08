@@ -1,10 +1,12 @@
 <p align="center">
   <a href="#percurso">Percurso</a>
-  &nbsp;·&nbsp;
+   · 
+  <a href="#exercício-2">Exercício 2</a>
+   · 
   <a href="#exercício-5">Exercício 5</a>
-  &nbsp;·&nbsp;
+   · 
   <a href="#como-rodar">Como rodar</a>
-  &nbsp;·&nbsp;
+   · 
   <a href="#mapa-do-repositório">Mapa</a>
 </p>
 
@@ -22,7 +24,7 @@
   <img alt="Exercício 5" src="https://img.shields.io/badge/exerc%C3%ADcio_5-conclu%C3%ADdo-2ea44f">
 </p>
 
-O percurso sai da arquitetura do pipeline, passa por ingestão e armazenamento, e chega na construção das variáveis que um modelo consegue usar. O [Exercício 5](#exercício-5) é a entrega fechada: seis questões, scripts reprodutíveis e o [relatório em PDF](Exercicio_5/Relatorio_Exercicio_5.pdf).
+O percurso sai da arquitetura do pipeline, passa por ingestão e armazenamento, e chega na construção das variáveis que um modelo consegue usar. O [Exercício 2](#exercício-2) integra clientes e pedidos. O [Exercício 5](#exercício-5) reúne seis questões sobre feature engineering.
 
 ```mermaid
 flowchart LR
@@ -63,7 +65,7 @@ O ponto de partida: o que compõe um pipeline, de onde o dado entra e como as et
 
 Como o dado chega e como fontes diferentes passam a conviver no mesmo fluxo.
 
-- A resolução fica em `Exercicio_2/`.
+- [Resolução e instruções](Exercicio_2/README.md)
 
 </details>
 
@@ -89,6 +91,20 @@ Criar, reescalar, selecionar e publicar variáveis para o modelo. A entrega corr
 - [Base de transações](Exercicio_5/data/transacoes_bancarias.csv)
 
 </details>
+
+## Exercício 2
+
+Executar a partir da raiz do repositório com Python 3.10 ou superior.
+
+```sh
+python Exercicio_2/ingestao.py
+```
+
+O pipeline integra CSV, JSON e SQLite em memória e grava 10 clientes e 13 pedidos em [`Exercicio_2/output/`](Exercicio_2/output/). Os campos opcionais ficam vazios quando a fonte não os fornece.
+
+[Relatório PDF](Exercicio_2/Relatorio_Exercicio_2.pdf) · [Fonte LaTeX](Exercicio_2/latex/relatorio.tex) · [Respostas do exercício](Exercicio_2/README.md)
+
+Para recompilar, executar `latexmk -pdf relatorio.tex` em `Exercicio_2/latex/`. Copiar o PDF gerado para `Exercicio_2/Relatorio_Exercicio_2.pdf`.
 
 ## Exercício 5
 

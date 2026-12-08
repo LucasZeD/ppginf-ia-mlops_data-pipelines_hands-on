@@ -20,9 +20,11 @@ __pycache__/
 /Exercicio_4/latex/*.synctex.gz
 /Exercicio_4/latex/*.pdf
 
-# Exercicio 5: resultados locais e auxiliares do LaTeX
-/Exercicio_5/output/*
-!/Exercicio_5/output/.gitkeep
+# Ignorar resultados locais e preservar as pastas de saida
+/Exercicio_*/output/*
+!/Exercicio_*/output/.gitkeep
+
+# Auxiliares do LaTeX do Exercicio 5
 /Exercicio_5/latex/*.aux
 /Exercicio_5/latex/*.log
 /Exercicio_5/latex/*.out
@@ -43,3 +45,6 @@ __pycache__/
 
 # Ignorar pacotes de entrega gerados localmente
 /Exercicio_*/Entrega_Exercicio_*.zip
+
+# Manter a copia local do enunciado original do Exercicio 1
+/Exercicio_1/material/*.docx
