@@ -34,15 +34,16 @@ flowchart LR
 
 ## Percurso
 
-Clique numa aula para abrir o material e o estado da entrega. A aula 4 ainda não está nesta pasta.
+Os exercícios 1, 2, 4, 5 e 6 foram entregues no Canvas. O Exercício 3 está pendente, aguardando o enunciado.
 
 | Aula | Tema | Material | Entrega |
 | --- | --- | --- | --- |
-| 1 | Arquiteturas e fundamentos | [slides](<Canvas/Aula 1 - Arquiteturas e fundamentos de pipelines de dados/Apresentação/Aula 1 - Arquiteturas e fundamentos de pipelines de dados.pdf>) · [enunciado](<Canvas/Aula 1 - Arquiteturas e fundamentos de pipelines de dados/Exercícios/Exercício 1 - Arquiteturas e fundamentos de pipelines de dados.docx>) | pasta criada |
-| 2 | Ingestão e integração | [slides](<Canvas/Aula 2 - Ingestão e integração de dados/Apresentação/Aula 2 - Ingestão e integração de dados.pdf>) | pasta criada |
-| 3 | Transformação e armazenamento | [slides](<Canvas/Aula 3 - Transformação e armazenamento de dados/Apresentação/Aula 3 - Transformação e armazenamento de dados.pdf>) | pasta criada |
-| 4 | | | ainda não publicada |
-| 5 | Feature engineering e feature stores | [slides](<Canvas/Aula 5 - Feature Engineering e Feature Stores/Apresentação/Aula 5 - Feature Engineering e Feature Stores.pdf>) · [enunciado](<Canvas/Aula 5 - Feature Engineering e Feature Stores/Exercícios/Exercício 5 - Feature engineering e feature store.docx>) · [base](<Canvas/Aula 5 - Feature Engineering e Feature Stores/Material de apoio/Bases de dados/transacoes_bancarias.csv>) | [concluído](#exercicio-5) |
+| 1 | Arquiteturas e fundamentos | [Pasta](Exercicio_1/) | [Entregue](Exercicio_1/LucasZegrineDuarte_Exercicio_1-Arquiteturas_e_fundamentos_de_pipelines_de_dados.docx) |
+| 2 | Ingestão e integração | [Instruções](Exercicio_2/README.md) | [Entregue](Exercicio_2/Relatorio_Exercicio_2.pdf) |
+| 3 | Transformação e armazenamento | [Pasta](Exercicio_3/) | Pendente, aguardando enunciado |
+| 4 | Qualidade dos dados | [Pasta](Exercicio_4/) | [Entregue](Exercicio_4/Relatorio_Exercicio_4.pdf) |
+| 5 | Feature engineering e feature stores | [Enunciado](Exercicio_5/Enunciado.docx) | [Entregue](Exercicio_5/Relatorio_Exercicio_5.pdf) |
+| 6 | Automação e orquestração de pipelines | [Pasta](Exercicio_6/) | [Entregue](Exercicio_6/Relatorio_Exercicio_6.pdf) |
 
 <details>
 <summary><b>Aula 1 · Arquiteturas e fundamentos de pipelines de dados</b></summary>
@@ -53,7 +54,7 @@ O ponto de partida: o que compõe um pipeline, de onde o dado entra e como as et
 
 - [Apresentação](<Canvas/Aula 1 - Arquiteturas e fundamentos de pipelines de dados/Apresentação/Aula 1 - Arquiteturas e fundamentos de pipelines de dados.pdf>)
 - [Enunciado](<Canvas/Aula 1 - Arquiteturas e fundamentos de pipelines de dados/Exercícios/Exercício 1 - Arquiteturas e fundamentos de pipelines de dados.docx>)
-- A resolução fica em `Exercicio_1/` quando for commitada.
+- [Resolução entregue](Exercicio_1/LucasZegrineDuarte_Exercicio_1-Arquiteturas_e_fundamentos_de_pipelines_de_dados.docx).
 
 </details>
 
@@ -77,7 +78,7 @@ Como o dado chega e como fontes diferentes passam a conviver no mesmo fluxo.
 A etapa em que o dado bruto vira um conjunto consultável, com forma e lugar definidos.
 
 - [Apresentação](<Canvas/Aula 3 - Transformação e armazenamento de dados/Apresentação/Aula 3 - Transformação e armazenamento de dados.pdf>)
-- A resolução fica em `Exercicio_3/`.
+- Exercício pendente, aguardando o enunciado.
 
 </details>
 
